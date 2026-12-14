@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ONDÉA · Cahier de normes · Identité visuelle</title>
+<meta name="description" content="Cahier de normes de l’identité visuelle ONDÉA — Aqua Massage : logo, protection, couleurs, typographie, éléments graphiques, photographie, bons usages et applications.">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@400&family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --text:#f7faf8; --muted:#cbd9d6; --faint:#8faaa7; --rule:#385251; --accent:#9ce4be;
+  --paper:#e8f2ec; --paper-2:#edf4ec; --ink:#183e3d; --ink-2:#405a55;
+  --petrole:#006878; --sauge:#69a68a; --noir:#000;
+  --yes-bg:#cfe6d8; --yes:#1c5948; --no-bg:#f1dad5; --no:#7b382e;
+  --side:146px; --gap:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{
+  font-family:Inter,system-ui,sans-serif;color:var(--text);
+  background:#080b0b linear-gradient(135deg,#071010 0%,#0c252b 45%,#174852 100%) fixed;
+  -webkit-font-smoothing:antialiased;line-height:1.4;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* ---------- barre supérieure ---------- */
+.topbar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;
+  padding:20px 64px;background:rgba(7,16,16,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(56,82,81,.5)}
+.topbar b{font-size:12.5px;letter-spacing:1.4px;font-weight:700;white-space:pre}
+.topbar span{font-size:11.5px;letter-spacing:1.55px;font-weight:600;color:var(--muted)}
+
+/* ---------- mise en page ---------- */
+.layout{display:grid;grid-template-columns:var(--side) minmax(0,900px);column-gap:16px;justify-content:center;padding:0 64px}
+.toc{position:sticky;top:96px;align-self:start;padding-top:40px}
+.toc h4{font-size:10px;letter-spacing:1.55px;font-weight:600;color:#9cc4bb;margin:0 0 13px}
+.toc h4.apps{margin-top:28px}
+.toc ol{list-style:none;display:flex;flex-direction:column;gap:5px}
+.toc a{position:relative;display:flex;gap:0;height:26px;align-items:center;font-size:12.5px;color:var(--muted);transition:color .2s}
+.toc a i{font-style:normal;font-weight:600;font-size:11px;letter-spacing:.2px;color:var(--faint);width:35px;padding-left:11px;flex:none}
+.toc a.wide i{width:39px}
+.toc a::before{content:"";position:absolute;left:0;top:3px;width:2px;height:20px;background:var(--accent);opacity:0;transition:opacity .2s}
+.toc a:hover{color:var(--text)}
+.toc a.active{color:var(--text);font-weight:600}
+.toc a.active i{color:var(--accent)}
+.toc a.active::before{opacity:1}
+
+main{min-width:0}
+.plate{padding:56px 0 40px;scroll-margin-top:72px}
+.plate + .plate{border-top:none}
+.intro{border-top:1px solid var(--rule);padding-top:22px;margin-bottom:17px}
+.intro h1,.intro h2{font-size:clamp(44px,7vw,76px);line-height:1.066;letter-spacing:-.04em;font-weight:700}
+.intro h2.two-lines{font-size:clamp(44px,7.5vw,83px)}
+.intro p{font-size:17px;line-height:24px;color:var(--muted);margin-top:10px}
+.folio{display:flex;justify-content:space-between;border-top:1px solid var(--rule);margin-top:24px;padding-top:13px;
+  font-size:10.5px;line-height:16px;letter-spacing:1.35px;font-weight:600;color:var(--muted);white-space:pre}
+
+.rule{border-top:1px solid var(--rule)}
+h3{font-weight:700;color:var(--text)}
+.t25{font-size:25px;line-height:32px;letter-spacing:-.45px}
+.t20{font-size:20px;line-height:26px;letter-spacing:-.3px}
+.t17{font-size:17px;line-height:22px}
+.t18{font-size:18px;line-height:23px}
+.p15{font-size:15px;line-height:21px;color:var(--muted)}
+.p155{font-size:15.5px;line-height:22px;color:var(--muted)}
+.p14{font-size:14px;line-height:20px;color:var(--muted)}
+.p16{font-size:16px;line-height:22px;color:var(--muted)}
+.fig{font-size:10.5px;line-height:16px;letter-spacing:1.25px;font-weight:600;color:var(--ink)}
+.kicker{font-size:11px;letter-spacing:1.4px;font-weight:600;color:var(--accent)}
+.desc{padding-top:12px}
+.desc h3{margin-bottom:6px}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+/* ---------- couverture : signature en mouvement ---------- */
+.cover{position:relative;min-height:min(88vh,860px);display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 48%,#f6faf3 0%,#eaf3ec 45%,#d6e8de 100%)}
+.cover .mark{width:min(62vw,520px);position:relative}
+.cover .mark img{width:100%;animation:reveal 2.4s cubic-bezier(.65,0,.35,1) .2s both}
+.cover .mark::after{content:"";position:absolute;inset:-30% -10%;background:radial-gradient(closest-side,rgba(105,166,138,.18),transparent);
+  animation:ripple 5s ease-in-out 2.2s infinite;z-index:-1}
+.cover .cap{position:absolute;bottom:40px;left:0;right:0;display:flex;justify-content:space-between;padding:0 64px;
+  font-size:11px;letter-spacing:1.55px;font-weight:600;color:var(--ink)}
+.cover .cap a{border-bottom:1px solid currentColor;padding-bottom:2px}
+@keyframes reveal{0%{clip-path:inset(0 100% 0 0);opacity:0;transform:translateY(8px)}30%{opacity:1}100%{clip-path:inset(0 0 0 0);opacity:1;transform:none}}
+@keyframes ripple{0%,100%{transform:scale(.9);opacity:.5}50%{transform:scale(1.15);opacity:1}}
+@media (prefers-reduced-motion:reduce){.cover .mark img,.cover .mark::after{animation:none}}
+
+/* ---------- 01 ---------- */
+.sig01{position:relative;background:var(--paper);height:230px;display:grid;place-items:center;margin-top:4px}
+.sig01 img{width:min(512px,72%)}
+.corner{position:absolute;font-weight:600;color:var(--ink)}
+.corner.tl{top:18px;left:22px}.corner.tr{top:18px;right:22px}
+.corner.bl{bottom:16px;left:22px;font-size:12px;letter-spacing:0}
+.corner.br{bottom:16px;right:22px;font-size:10px;letter-spacing:1.25px}
+.cols01{display:grid;grid-template-columns:425px 1fr;gap:44px;border-top:1px solid var(--rule);margin-top:17px;padding-top:15px}
+.cols01 h3{margin-bottom:8px}
+.cols01 p{font-size:16px;line-height:20px;color:var(--muted)}
+.cols01 .col2 p{font-size:16.5px;line-height:23px}
+
+/* ---------- 02 ---------- */
+.row02{display:grid;grid-template-columns:540px 1fr;gap:32px}
+.spec{position:relative;background:var(--paper);display:grid;place-items:center}
+.spec .fig{position:absolute;top:13px;left:16px}
+.spec.dark{background:#101718;border:1px solid #304949}
+.spec.dark .fig{color:var(--accent)}
+.row02 .spec{height:179px}
+.row02 .spec img{width:398px;max-width:80%}
+.row02 .desc{border-top:1px solid var(--rule);padding-top:15px}
+.row02 .desc h3{margin-bottom:9px}
+.trio02{display:grid;grid-template-columns:250px 330px 284px;gap:18px;margin-top:31px}
+.trio02 .spec{height:153px}
+.trio02 .desc{border-top:1px solid var(--rule);margin-top:18px}
+.scales{display:flex;gap:5px;align-items:flex-start;margin-top:12px}
+.scales figure{width:148px;display:flex;flex-direction:column;align-items:center;gap:17px}
+.scales .box{height:38px;display:grid;place-items:center}
+.scales figcaption{font-size:12px;letter-spacing:1.15px;font-weight:600;color:var(--ink-2)}
+
+/* ---------- 03 ---------- */
+.row03{display:grid;grid-template-columns:548px 1fr;gap:24px}
+.row03 svg{width:100%;height:auto;display:block}
+.rules03{border-top:1px solid var(--rule);padding-top:15px;display:flex;flex-direction:column;gap:14px}
+.rules03 h3{font-size:17px;line-height:22px;margin-bottom:3px;white-space:pre}
+.legib{border-top:1px solid var(--rule);margin-top:30px;padding-top:13px}
+.legib > h3{font-size:23px;line-height:29px}
+.legib > p{font-size:14px;line-height:18px;color:var(--muted);margin-top:5px}
+.legib .grid3{margin-top:15px}
+.legib figure .spec{height:74px}
+.legib figcaption{padding-top:13px}
+.legib figcaption h4{font-size:16px;line-height:20px;font-weight:700;white-space:pre}
+.legib figcaption p{font-size:14px;line-height:18px;color:var(--muted);margin-top:5px}
+
+/* ---------- 04 ---------- */
+.swatch{height:217px;position:relative;padding:15px 16px;display:flex;flex-direction:column;justify-content:space-between}
+.swatch small{font-size:11px;letter-spacing:1.4px;font-weight:600}
+.swatch strong{font-size:39px;line-height:49px;font-weight:700;letter-spacing:-.3px;margin-bottom:3px}
+.sw-petrole{background:var(--petrole)}
+.sw-sauge{background:var(--sauge);color:#122d27}
+.sw-noir{background:#000;border:1px solid #304949}
+.colors .desc{padding-top:22px}
+.colors .desc h3{font-size:22px;line-height:28px;margin-bottom:8px}
+.apply{border-top:1px solid var(--rule);margin-top:28px;padding-top:14px;display:grid;grid-template-columns:482px 188px 191px;gap:16px;align-items:start}
+.apply h3{font-size:21px;line-height:27px;margin-bottom:4px}
+.apply .box{height:87px;display:grid;place-items:center}
+.apply .box img{width:151px}
+.box.light{background:var(--paper)}
+.box.black{background:#000;border:1px solid #304949}
+
+/* ---------- 05 ---------- */
+.typo-row{border-top:1px solid var(--rule);display:grid;grid-template-columns:220px 1fr;gap:24px;padding:18px 0 44px}
+.typo-row .meta .kicker{display:block;font-size:11px;line-height:14px}
+.typo-row .meta h3{font-size:17px;line-height:22px;margin-top:8px}
+.typo-row .meta p{font-size:12.5px;line-height:18px;color:var(--muted);margin-top:8px}
+.sample-h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(36px,5.3vw,62px);line-height:1.13;font-weight:400}
+.sample-h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(26px,3.2vw,37px);line-height:1.22;font-weight:400}
+.sample-p{font-family:Montserrat,system-ui,sans-serif;font-size:18px;line-height:28px}
+.note{border-top:1px solid var(--rule);padding-top:12px;font-size:14px;line-height:21px;color:var(--muted)}
+
+/* ---------- 06 ---------- */
+.illus img{width:100%;aspect-ratio:288/228;object-fit:cover}
+.illus .desc{border-top:1px solid var(--rule);margin-top:21px;padding-top:13px}
+.illus .desc h3{margin-bottom:7px}
+.dominant{border-top:1px solid var(--rule);margin-top:31px;padding-top:14px}
+.dominant h3{font-size:20px;line-height:25px;margin-bottom:4px}
+
+/* ---------- photographie ---------- */
+.photo img{width:100%;height:100%;object-fit:cover}
+.ph08{display:grid;grid-template-columns:563fr 317fr;gap:20px}
+.ph08 .photo{aspect-ratio:auto;height:316px}
+.ph08 h3{font-size:19px;line-height:24px;margin:14px 0 5px}
+.ph08 p{font-size:14.5px;line-height:20px;color:var(--muted)}
+.direction{border-top:1px solid var(--rule);margin-top:33px;padding-top:13px}
+.direction h3{font-size:20px;line-height:25px;margin-bottom:4px}
+.direction .kicker{display:block;margin-bottom:6px}
+.journey{display:grid;grid-template-columns:548fr 334fr;gap:18px}
+.journey .stack{display:flex;flex-direction:column;gap:12px}
+.journey .big .photo{height:391px}
+.journey .small .photo{height:165px}
+.journey h3{margin:12px 0 4px}
+.journey .big h3{font-size:20px;line-height:24px}
+.journey .small h3{font-size:16.5px;line-height:20px}
+.journey p{font-size:14px;line-height:18px;color:var(--muted)}
+.journey.reverse{grid-template-columns:334fr 548fr}
+
+/* ---------- do's & don'ts ---------- */
+.dd{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 18px}
+.ex{container-type:inline-size}
+.stage{--u:calc(100cqw / 288);position:relative;width:100%;aspect-ratio:288/148;background:var(--paper);overflow:hidden}
+.stage > *{position:absolute}
+.tag{left:calc(var(--u)*12);top:calc(var(--u)*11);height:calc(var(--u)*21);padding:0 calc(var(--u)*7);display:flex;align-items:center;
+  font-size:calc(var(--u)*9.5);font-weight:700;letter-spacing:.09em;min-width:calc(var(--u)*112)}
+.tag.yes{background:var(--yes-bg);color:var(--yes);min-width:calc(var(--u)*125)}
+.tag.no{background:var(--no-bg);color:var(--no)}
+.circle{width:calc(var(--u)*86);height:calc(var(--u)*86);left:calc(var(--u)*101);top:calc(var(--u)*45);border-radius:50%;background:#fafcfa;overflow:hidden}
+.circle img{position:absolute}
+.ex h3{font-size:17.5px;line-height:23px;margin-top:7px}
+.ex p{font-size:14.3px;line-height:20px;color:var(--muted);margin-top:7px}
+.reminder{border-top:1px solid var(--rule);margin-top:23px;padding-top:11px;font-size:12.5px;line-height:18px;font-weight:600;color:var(--muted)}
+.reminder b{color:var(--text)}
+
+/* ---------- 10B papeterie ---------- */
+.stat{display:grid;grid-template-columns:510fr 372fr;gap:18px}
+.panel{container-type:inline-size}
+.panel .stage{background:#b7cfc3}
+.panel.letter .stage{background:#bacdc3}
+.card,.sheet{box-shadow:0 calc(var(--u)*4) calc(var(--u)*15) rgba(15,40,40,.22)}
+.lbl{font-weight:600;color:var(--ink);letter-spacing:.11em}
+.stat h3{font-size:18px;line-height:23px;margin-top:15px}
+.stat p{font-size:14px;line-height:19px;color:var(--muted);margin-top:2px}
+
+/* ---------- mockups ---------- */
+.mock img{width:100%;height:100%;object-fit:cover}
+.mock h3{font-size:18px;line-height:23px;margin-top:9px}
+.mock p{font-size:14px;line-height:19px;color:var(--muted);margin-top:2px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.grid4 .mock .img{aspect-ratio:213/174}
+.site .img{aspect-ratio:900/256}
+.g2b .img{aspect-ratio:441/204}
+.g2b{display:grid;grid-template-columns:1fr 1fr;gap:18px 18px}
+.matiere{display:grid;grid-template-columns:334fr 548fr;gap:18px}
+.matiere .img{height:405px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  .layout{grid-template-columns:minmax(0,900px);padding:0 32px}
+  .toc{display:none}
+  .topbar{padding:16px 32px}
+  .cover .cap{padding:0 32px}
+}
+@media (max-width:920px){
+  .row02,.row03,.cols01,.apply,.trio02,.ph08,.journey,.journey.reverse,.stat,.matiere{grid-template-columns:1fr}
+  .grid3,.dd{grid-template-columns:1fr 1fr}
+  .grid4{grid-template-columns:1fr 1fr}
+  .apply .box{max-width:260px}
+  .ph08 .photo,.journey .big .photo,.journey .small .photo,.matiere .img{height:auto;aspect-ratio:16/10}
+  .typo-row{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .layout{padding:0 18px}
+  .topbar{padding:14px 18px}.topbar span{display:none}
+  .grid3,.dd,.g2b,.grid2{grid-template-columns:1fr}
+  .scales{flex-wrap:wrap}
+  .folio{white-space:normal;gap:12px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <b>ONDÉA  /  CAHIER DE NORMES</b>
+  <span>IDENTITÉ VISUELLE</span>
+</header>
+
+<!-- Signature en mouvement -->
+<section class="cover" aria-label="Signature ONDÉA">
+  <div class="mark"><img src="assets/logo-couleur.svg" alt="ONDÉA" width="398" height="103"></div>
+  <div class="cap"><span>AQUA MASSAGE  /  BIEN-ÊTRE</span><a href="#marque">OUVRIR LE CAHIER ↓</a></div>
+</section>
+
+<div class="layout">
+  <nav class="toc" aria-label="Sommaire">
+    <h4>SOMMAIRE</h4>
+    <ol>
+      <li><a href="#marque"><i>01</i>La marque</a></li>
+      <li><a href="#logo"><i>02</i>Le logo</a></li>
+      <li><a href="#protection"><i>03</i>Protection</a></li>
+      <li><a href="#couleurs"><i>04</i>Couleurs</a></li>
+      <li><a href="#typographie"><i>05</i>Typographie</a></li>
+      <li><a href="#graphisme"><i>06</i>Graphisme</a></li>
+      <li><a href="#photographie"><i>08</i>Photographie</a></li>
+      <li><a href="#bons-usages"><i>09</i>Bons usages</a></li>
+      <li><a href="#signature"><i>10</i>La signature</a></li>
+    </ol>
+    <h4 class="apps">APPLICATIONS</h4>
+    <ol>
+      <li><a class="wide" href="#papeterie"><i>10B</i>Papeterie</a></li>
+      <li><a class="wide" href="#digital"><i>11A</i>Digital &amp; objets</a></li>
+      <li><a class="wide" href="#espace"><i>11B</i>Espace &amp; soin</a></li>
+      <li><a class="wide" href="#matiere"><i>11C</i>Matière &amp; paysage</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+  <!-- 01 -->
+  <section class="plate" id="marque" data-nav="marque">
+    <div class="intro"><h1 class="two-lines" style="font-size:clamp(44px,7.5vw,83px)">La marque et<br>son intention</h1></div>
+    <figure class="sig01">
+      <span class="corner tl fig">FIG. 01</span>
+      <span class="corner tr fig">AQUA MASSAGE</span>
+      <img src="assets/logo-couleur.svg" alt="Signature principale ONDÉA : symbole vert et logotype bleu pétrole">
+      <span class="corner bl">Signature principale</span>
+      <span class="corner br">SYMBOLE + LOGOTYPE</span>
+    </figure>
+    <div class="cols01">
+      <div>
+        <h3 class="t20">L’Aqua Massage par ONDÉA</h3>
+        <p>ONDÉA est une entreprise spécialisée dans le bien-être qui propose une expérience de relaxation grâce à une technologie innovante d’Aqua Massage. Son service repose sur l’utilisation d’une machine automatisée permettant de recevoir un massage à l’eau, sans contact direct avec un masseur humain.</p>
+      </div>
+      <div class="col2">
+        <h3 class="t20">L’intention du logo</h3>
+        <p>Évoquer la fluidité de l’eau et le calme du soin. L’ondulation du symbole rappelle le mouvement de l’eau, tandis que le lettrage aux empattements apporte douceur et élégance.</p>
+      </div>
+    </div>
+    <div class="folio"><span>ONDÉA  /  IDENTITÉ VISUELLE</span><span>01  /  LA MARQUE</span></div>
+  </section>
+
+  <!-- 02 -->
+  <section class="plate" id="logo" data-nav="logo">
+    <div class="intro"><h2>Le logo et ses variantes</h2><p>Choisir la version selon l’espace disponible et le fond du support.</p></div>
+    <div class="row02">
+      <figure class="spec"><span class="fig">FIG. 02A</span><img src="assets/logo-couleur.svg" alt="Logo principal ONDÉA en couleurs"></figure>
+      <div class="desc">
+        <h3 class="t25">Logo principal</h3>
+        <p class="p155">Signature horizontale : une icône verte et un logotype bleu pétrole à empattements, dont l’accent reprend la forme d’une feuille. À privilégier sur fond clair.</p>
+      </div>
+    </div>
+    <div class="trio02">
+      <div>
+        <figure class="spec" style="background:var(--paper-2)"><span class="fig">FIG. 02B</span><img src="assets/icone.svg" width="91" alt="Icône seule ONDÉA"></figure>
+        <div class="desc"><h3 class="t20">Icône seule</h3><p class="p15">Le symbole vert, sans le nom. Pour les formats carrés où la marque est déjà identifiable.</p></div>
+      </div>
+      <div>
+        <figure class="spec" style="place-items:start center"><span class="fig">FIG. 02C</span>
+          <div class="scales" style="margin-top:50px">
+            <figure><div class="box"><img src="assets/logo-couleur.svg" width="119" alt="Logo réduit à 42 mm"></div><figcaption>42 mm</figcaption></figure>
+            <figure><div class="box"><img src="assets/logo-couleur.svg" width="77" alt="Logo réduit à 27 mm"></div><figcaption>27 mm</figcaption></figure>
+          </div>
+        </figure>
+        <div class="desc"><h3 class="t20">Logo en petite taille</h3><p class="p15">Réduire le logo entier sans modifier ses proportions. Vérifier la lisibilité du nom et de l’accent sur le support final.</p></div>
+      </div>
+      <div>
+        <figure class="spec dark"><span class="fig">FIG. 02D</span><img src="assets/logo-blanc.svg" width="190" alt="Version blanche du logo ONDÉA"></figure>
+        <div class="desc"><h3 class="t20">Version blanche</h3><p class="p15">Sur fond foncé, utiliser la signature blanche pour préserver le contraste.</p></div>
+      </div>
+    </div>
+    <div class="folio"><span>ONDÉA  /  IDENTITÉ VISUELLE</span><span>02  /  LE LOGO</span></div>
+  </section>
+
+  <!-- 03 -->
+  <section class="plate" id="protection" data-nav="protection">
+    <div class="intro"><h2>Zone de protection</h2><p>Définir l’espace libre et vérifier la lisibilité du logo à l’écran.</p></div>
+    <div class="row03">
+      <svg viewBox="0 0 548 256" role="img" aria-label="Gabarit de protection : une marge X autour du logo, X étant la largeur du o du logotype">
+        <rect width="548" height="256" fill="#e8f2ec"/>
+        <text x="18" y="25" font-family="Inter" font-size="10.5" font-weight="600" letter-spacing="1.25" fill="#183e3d">FIG. 03A  /  GABARIT DE PROTECTION</text>
+        <rect x="81.96" y="44.28" width="384.08" height="167.45" fill="#d4e8dc"/>
+        <rect x="128" y="90.32" width="292" height="75.37" fill="#e8f2ec"/>
+        <image href="assets/logo-couleur.svg" x="128" y="90.32" width="292" height="75.37"/>
+        <rect x="82.46" y="44.78" width="383.08" height="166.45" fill="none" stroke="#006878" stroke-dasharray="6 4"/>
+        <rect x="198.36" y="114.98" width="45.04" height="49" fill="none" stroke="#006878" stroke-dasharray="3 3"/>
+        <g font-family="Inter" font-size="14" font-weight="700" fill="#006878" text-anchor="middle">
+          <text x="274" y="72">X</text><text x="274" y="193.5">X</text><text x="105" y="133">X</text><text x="443" y="133">X</text>
+        </g>
+        <text x="18" y="238" font-family="Inter" font-size="12.5" font-weight="600" fill="#183e3d">X = largeur du « o » du logotype</text>
+      </svg>
+      <div class="rules03">
+        <div><h3>01  Mesurer X</h3><p class="p15">Prendre la largeur du « o » d’ONDÉA, à l’échelle d’utilisation.</p></div>
+        <div><h3>02  Garder une marge</h3><p class="p15">Réserver au moins X en haut, en bas, à gauche et à droite.</p></div>
+        <div><h3>03  Laisser la zone libre</h3><p class="p15">N’y placer ni texte, ni image, ni motif, ni bord de coupe.</p></div>
+      </div>
+    </div>
+    <div class="legib">
+      <h3>Lisibilité à l’écran</h3>
+      <p>Largeur du logo complet en pixels · repères, pas seuils universels.</p>
+      <div class="grid3">
+        <figure><div class="spec"><img src="assets/logo-couleur.svg" width="180" style="width:180px" alt="Logo à 180 px"></div>
+          <figcaption><h4>180 px  /  Confortable</h4><p>Taille de référence.</p></figcaption></figure>
+        <figure><div class="spec"><img src="assets/logo-couleur.svg" width="90" style="width:90px" alt="Logo à 90 px"></div>
+          <figcaption><h4>90 px  /  À vérifier</h4><p>Tester sur le support final.</p></figcaption></figure>
+        <figure><div class="spec"><img src="assets/logo-couleur.svg" width="32" style="width:32px" alt="Logo à 32 px"></div>
+          <figcaption><h4>32 px  /  Potentiellement illisible</h4><p>Préférer l’icône seule.</p></figcaption></figure>
+      </div>
+    </div>
+    <div class="folio"><span>ONDÉA  /  IDENTITÉ VISUELLE</span><span>03  /  LE LOGO</span></div>
+  </section>
+
+  <!-- 04 -->
+  <section class="plate" id="couleurs" data-nav="couleurs">
+    <div class="intro"><h2>Palette de couleurs</h2><p>Attribuer un rôle précis à chaque couleur de la marque.</p></div>
+    <div class="grid3 colors">
+      <div><div class="swatch sw-petrole"><small>PRINCIPALE</small><strong>#006878</strong></div>
+        <div class="desc"><h3>Bleu pétrole</h3><p class="p16">Couleur d’identification : logotype, aplats de marque et éléments structurants.</p></div></div>
+      <div><div class="swatch sw-sauge"><small>SECONDAIRE</small><strong>#69A68A</strong></div>
+        <div class="desc"><h3>Vert sauge</h3><p class="p16">Couleur du symbole et des accents : formes, motifs et détails qui évoquent le soin.</p></div></div>
+      <div><div class="swatch sw-noir"><small>ACCOMPAGNEMENT</small><strong>#000000</strong></div>
+        <div class="desc"><h3>Noir</h3><p class="p16">Fond ou couleur de soutien. Sur fond noir, privilégier la signature blanche officielle.</p></div></div>
+    </div>
+    <div class="apply">
+      <div><h3>Application</h3><p class="p155">Sur fond clair, utiliser la signature couleur. Sur fond noir, utiliser la signature blanche. Réserver le vert sauge aux accents et vérifier le contraste des petits textes.</p></div>
+      <div class="box light"><img src="assets/logo-couleur.svg" alt="Signature couleur sur fond clair"></div>
+      <div class="box black"><img src="assets/logo-blanc.svg" alt="Signature blanche sur fond noir"></div>
+    </div>
+    <div class="folio"><span>ONDÉA  /  IDENTITÉ VISUELLE</span><span>04  /  LA COULEUR</span></div>
+  </section>
+
+  <!-- 05 -->
+  <section class="plate" id="typographie" data-nav="typographie">
+    <div class="intro"><h2>Typographie</h2><p>Donner un ordre de lecture : titre principal, sous-titre, puis texte courant.</p></div>
+    <div class="typo-row">
+      <div class="meta"><span class="kicker">01  /  H1</span><h3>Titre principal</h3><p>Playfair Display Regular* · 62 / 70</p></div>
+      <p class="sample-h1">Le calme prend forme</p>
+    </div>
+    <div class="typo-row">
+      <div class="meta"><span class="kicker">02  /  H2</span><h3>Sous-titre</h3><p>Playfair Display Regular* · 37 / 45</p></div>
+      <p class="sample-h2">L’eau au service de la détente</p>
+    </div>
+    <div class="typo-row">
+      <div class="meta"><span class="kicker">03  /  TEXTE</span><h3>Texte courant</h3><p>Montserrat Regular · 18 / 28</p></div>
+      <p class="sample-p">Découvrez une nouvelle façon de vous détendre. L’Aqua Massage utilise le mouvement de l’eau pour offrir une expérience de relaxation, sans contact direct avec un masseur.</p>
+    </div>
+    <p class="note">* Titres provisoires : remplacer par Branfishery Regular ou Boogie Soul dès que la police est disponible.</p>
+    <div class="folio"><span>ONDÉA  /  IDENTITÉ VISUELLE</span><span>05  /  LA TYPOGRAPHIE</span></div>
+  </section>
+
+  <!-- 06 -->
+  <section class="plate" id="graphisme" data-nav="graphisme">
+    <div class="intro"><h2>Éléments graphiques</h2><p>Traduire le toucher des pierres et le mouvement de l’eau en formes simples.</p></div>
+    <div class="grid3 illus">
+      <div><img src="assets/motif-galets.svg" alt="Motif de galets bleu pétrole et vert sauge en quinconce">
+        <div class="desc"><h3 class="t20">Motif de galets</h3><p class="p15">Répéter des silhouettes de pierres de massage en quinconce. À utiliser par touches sur les supports de marque.</p></div></div>
+      <div><img src="assets/formes-organiques.svg" alt="Cercles déformés et tracé en zigzag">
+        <div class="desc"><h3 class="t20">Formes organiques</h3><p class="p15">Associer des cercles déformés à un zigzag souple pour rythmer les compositions.</p></div></div>
+      <div><img src="assets/ondes.svg" alt="Ondes concentriques sur fond bleu pétrole">
+        <div class="desc"><h3 class="t20">Illustration d’ondes</h3><p class="p15">Faire rayonner les lignes autour d’un point pour évoquer la propagation de l’eau.</p></div></div>
+    </div>
+    <div class="dominant"><h3>Un élément graphique dominant par composition</h3><p class="p155">Le motif peut habiller une marge ou un aplat, mais ne doit jamais empiéter sur la zone de protection du logo.</p></div>
+    <div class="folio"><span>ONDÉA  /  IDENTITÉ VISUELLE</span><span>06  /  LE LANGAGE VISUEL</span></div>
+  </section>
+
+  <!-- 08 -->
+  <section class="plate" id="photographie" data-nav="photographie">
+    <div class="intro"><h2>Photographie</h2><p>Montrer le confort de l’Aqua Massage et la sensation de l’eau.</p></div>
+    <div class="ph08">
+      <div><div class="photo"><img src="assets/img/photo-seance.jpg" alt="Personne habillée allongée sur une table d’Aqua Massage automatisée" loading="lazy"></div>
+        <h3>L’expérience du massage</h3><p>Montrer une séance automatisée, habillée, sans contact direct avec un praticien.</p></div>
+      <div><div class="photo"><img src="assets/img/photo-sensation.jpg" alt="Ondulations concentriques à la surface de l’eau" loading="lazy"></div>
+        <h3>La sensation de l’eau</h3><p>Évoquer le mouvement par des reflets et des détails d’eau.</p></div>
+    </div>
+    <div class="direction"><h3>Direction photographique</h3><p class="p155">Privilégier une lumière douce, un cadrage épuré et des tons bleu pétrole. Éviter les images de massage manuel. Les visuels sont des concepts, pas des photos du dispositif réel.</p></div>
+    <div class="folio"><span>ONDÉA  /  IDENTITÉ VISUELLE</span><span>08  /  LA PHOTOGRAPHIE</span></div>
+  </section>
+
+  <!-- 08A -->
+  <section class="plate" id="parcours" data-nav="photographie">
+    <div class="intro"><h2>Parcours de soin</h2><p>De l’arrivée au retour au calme : raconter une séance sans contact.</p></div>
+    <div class="journey">
+      <div class="big"><div class="photo"><img src="assets/img/photo-pendant-seance.jpg" alt="Femme détendue, yeux fermés, allongée pendant la séance" loading="lazy"></div>
+        <h3>Le repos pendant la séance</h3><p>Un cadrage rapproché montre le confort, sans mise en scène médicale.</p></div>
+      <div class="stack">
+        <div class="small"><div class="photo"><img src="assets/img/photo-avant-seance.jpg" alt="Personne ouvrant la porte de l’espace de soin" loading="lazy"></div>
+          <h3>L’entrée dans l’espace de soin</h3><p>Une porte entrouverte annonce la séance.</p></div>
+        <div class="small"><div class="photo"><img src="assets/img/photo-apres-seance.jpg" alt="Main tenant un verre d’eau après la séance" loading="lazy"></div>
+          <h3>Le retour au calme</h3><p>Un verre d’eau prolonge la pause.</p></div>
+      </div>
+    </div>
+    <div class="direction"><span class="kicker">DIRECTION PHOTOGRAPHIQUE</span><p class="p14">Visuels conceptuels : montrer la personne habillée et le soin automatisé, sans praticien en contact. Aucun dispositif réel n’est représenté.</p></div>
+    <div class="folio"><span>ONDÉA  /  IDENTITÉ VISUELLE</span><span>08A  /  PHOTOGRAPHIE</span></div>
+  </section>
+
+  <!-- 08B -->
+  <section class="plate" id="matieres-lumiere" data-nav="photographie">
+    <div class="intro"><h2>Matières et lumière</h2><p>Évoquer le mouvement de l’eau sans montrer la séance.</p></div>
+    <div class="journey reverse">
+      <div class="stack">
+        <div class="small"><div class="photo"><img src="assets/img/photo-reflets-mur.jpg" alt="Reflets de lumière sur un mur bleu pétrole" loading="lazy"></div>
+          <h3>Reflets sur le mur</h3><p>Les lignes de lumière animent le bleu pétrole.</p></div>
+        <div class="small"><div class="photo"><img src="assets/img/photo-pli-lin.jpg" alt="Linge de lin plié sur une pierre" loading="lazy"></div>
+          <h3>Pli de lin</h3><p>La lumière rasante fait ressortir le tissage.</p></div>
+      </div>
+      <div class="big"><div class="photo"><img src="assets/img/photo-galets-eau.jpg" alt="Galets sous l’eau traversés de reflets" loading="lazy"></div>
+        <h3>Galets sous l’eau</h3><p>Les reflets sur les galets donnent à voir le mouvement de l’eau.</p></div>
+    </div>
+    <div class="direction"><span class="kicker">DIRECTION PHOTOGRAPHIQUE</span><p class="p14">Alterner les images sombres et les matières claires. Les textures évoquent la sensation de l’eau ; elles ne remplacent pas les images explicatives du soin.</p></div>
+    <div class="folio"><span>ONDÉA  /  IDENTITÉ VISUELLE</span><span>08B  /  PHOTOGRAPHIE</span></div>
+  </section>
+
+  <!-- 09 -->
+  <section class="plate" id="bons-usages" data-nav="bons-usages">
+    <div class="intro"><h2>Do’s &amp; Don’ts</h2><p>01–05  /  Respecter l’avatar officiel et préserver la lisibilité du logo.</p></div>
+    <div class="dd">
+      <div class="ex"><div class="stage">
+          <span class="tag yes">OUI  /  RÉFÉRENCE</span>
+          <div class="circle"><img src="assets/icone.svg" alt="" style="width:calc(var(--u)*60);left:calc(var(--u)*13);top:calc(var(--u)*13.25)"></div>
+        </div><h3>Avatar officiel</h3><p>Centrer l’icône seule et garder une marge visible dans le cercle.</p></div>
+      <div class="ex"><div class="stage">
+          <span class="tag no">NON  /  01</span>
+          <div class="circle"><img src="assets/icone.svg" alt="" style="width:calc(var(--u)*110);max-width:none;left:calc(var(--u)*10);top:calc(var(--u)*-6.54)"></div>
+        </div><h3>Ne pas couper le symbole</h3><p>Garder l’icône entière après le recadrage circulaire.</p></div>
+      <div class="ex"><div class="stage">
+          <span class="tag no">NON  /  02</span>
+          <div class="circle"><img src="assets/logo-couleur.svg" alt="" style="width:calc(var(--u)*74);left:calc(var(--u)*6);top:calc(var(--u)*33.45)"></div>
+        </div><h3>Pas de logo complet en avatar</h3><p>Le nom devient trop petit : préférer l’icône seule.</p></div>
+      <div class="ex"><div class="stage">
+          <span class="tag no">NON  /  03</span>
+          <img src="assets/logo-couleur.svg" alt="" style="width:calc(var(--u)*161);left:calc(var(--u)*60.87);top:calc(var(--u)*85.95);transform-origin:0 0;transform:rotate(-13.75deg)">
+        </div><h3>Ne pas incliner le logo</h3><p>Garder la signature horizontale.</p></div>
+      <div class="ex"><div class="stage">
+          <span class="tag no">NON  /  04</span>
+          <div style="left:0;top:calc(var(--u)*42);width:100%;height:calc(var(--u)*106);background:#467f77">
+            <img src="assets/logo-couleur.svg" alt="" style="position:absolute;width:calc(var(--u)*172);left:calc(var(--u)*58);top:calc(var(--u)*30.8)"></div>
+        </div><h3>Éviter les fonds peu contrastés</h3><p>Changer de fond ou utiliser la version blanche officielle.</p></div>
+      <div class="ex"><div class="stage">
+          <span class="tag no">NON  /  05</span>
+          <img src="assets/logo-couleur.svg" alt="" style="width:calc(var(--u)*151);left:calc(var(--u)*41);top:calc(var(--u)*67)">
+          <div style="left:calc(var(--u)*17.2);top:calc(var(--u)*43.2);width:calc(var(--u)*198.6);height:calc(var(--u)*86.6);border:1px dashed #648c81"></div>
+          <div style="left:calc(var(--u)*194);top:calc(var(--u)*68);width:calc(var(--u)*76);height:calc(var(--u)*37);background:#c6dccf;color:#183e3d;font-weight:700;font-size:calc(var(--u)*13);display:flex;align-items:center;padding-left:calc(var(--u)*11)">OFFRE</div>
+        </div><h3>Ne pas empiéter sur la marge</h3><p>Garder au moins X libre sur chacun des quatre côtés.</p></div>
+    </div>
+    <p class="reminder"><b>AVATAR</b>  /  Vérifier le cadrage au plus petit affichage prévu.</p>
+    <div class="folio"><span>ONDÉA  /  IDENTITÉ VISUELLE</span><span>09  /  LES BONS USAGES</span></div>
+  </section>
+
+  <!-- 10 -->
+  <section class="plate" id="signature" data-nav="signature">
+    <div class="intro"><h2>Do’s &amp; Don’ts</h2><p>06–10  /  Conserver la composition, les couleurs et le dessin de la signature.</p></div>
+    <div class="dd">
+      <div class="ex"><div class="stage">
+          <span class="tag yes">OUI  /  RÉFÉRENCE</span>
+          <img src="assets/logo-couleur.svg" alt="" style="width:calc(var(--u)*191);left:calc(var(--u)*48.5);top:calc(var(--u)*58.35)">
+        </div><h3>Signature officielle</h3><p>Utiliser le logo horizontal fourni, sans le recomposer.</p></div>
+      <div class="ex"><div class="stage">
+          <span class="tag no">NON  /  06</span>
+          <img src="assets/logo-etire.svg" alt="" style="width:calc(var(--u)*213);height:calc(var(--u)*33.3);left:calc(var(--u)*37.5);top:calc(var(--u)*70)">
+        </div><h3>Ne pas étirer le logo</h3><p>Redimensionner la signature sans modifier ses proportions.</p></div>
+      <div class="ex"><div class="stage">
+          <span class="tag no">NON  /  07</span>
+          <img src="assets/icone.svg" alt="" style="width:calc(var(--u)*48);left:calc(var(--u)*120);top:calc(var(--u)*43)">
+          <img src="assets/logo-mot.svg" alt="" style="width:calc(var(--u)*107.3);left:calc(var(--u)*90.4);top:calc(var(--u)*94)">
+        </div><h3>Ne pas empiler les éléments</h3><p>Garder l’icône à gauche du logotype, jamais au-dessus.</p></div>
+      <div class="ex"><div class="stage">
+          <span class="tag no">NON  /  08</span>
+          <img src="assets/logo-couleurs-modifiees.svg" alt="" style="width:calc(var(--u)*175);left:calc(var(--u)*56.5);top:calc(var(--u)*60.4)">
+        </div><h3>Ne pas changer les couleurs</h3><p>Utiliser la version couleur ou la version blanche officielle.</p></div>
+      <div class="ex"><div class="stage">
+          <span class="tag no">NON  /  09</span>
+          <img src="assets/icone.svg" alt="" style="width:calc(var(--u)*45);left:calc(var(--u)*50);top:calc(var(--u)*62)">
+          <span style="left:calc(var(--u)*104);top:calc(var(--u)*66);font-size:calc(var(--u)*35);line-height:1.2;font-weight:700;color:#196f82">ONDÉA</span>
+        </div><h3>Ne pas changer la typographie</h3><p>Ne pas retaper le nom : utiliser le logotype dessiné.</p></div>
+      <div class="ex"><div class="stage">
+          <span class="tag no">NON  /  10</span>
+          <img src="assets/logo-couleur.svg" alt="" style="width:calc(var(--u)*170);left:calc(var(--u)*48);top:calc(var(--u)*63)">
+          <span style="left:calc(var(--u)*202);top:calc(var(--u)*49);width:calc(var(--u)*39);height:calc(var(--u)*20);border-radius:calc(var(--u)*3);background:#006878;color:#f7faf8;font-size:calc(var(--u)*10);font-weight:700;display:grid;place-items:center;letter-spacing:.05em">SPA</span>
+        </div><h3>Ne rien ajouter au logo</h3><p>Ne pas superposer de texte, de signe ou de décoration.</p></div>
+    </div>
+    <p class="reminder"><b>SIGNATURE</b>  /  Toujours partir des versions officielles en couleurs ou en blanc.</p>
+    <div class="folio"><span>ONDÉA  /  IDENTITÉ VISUELLE</span><span>10  /  LES BONS USAGES</span></div>
+  </section>
+
+  <!-- 10B -->
+  <section class="plate" id="papeterie" data-nav="papeterie">
+    <div class="intro"><h2>Applications</h2><p>Le logo sur une carte de visite et un papier à en-tête.</p></div>
+    <div class="stat">
+      <div class="panel"><div class="stage" style="aspect-ratio:510/445;--u:calc(100cqw / 510)">
+          <span class="lbl" style="left:calc(var(--u)*18);top:calc(var(--u)*18);font-size:calc(var(--u)*11)">01  /  CARTE DE VISITE</span>
+          <div class="card" style="left:calc(var(--u)*66);top:calc(var(--u)*63);width:calc(var(--u)*244);height:calc(var(--u)*157.9);background:#0f3739;display:grid;place-items:center">
+            <img src="assets/logo-blanc.svg" alt="Recto : logo blanc centré" style="width:calc(var(--u)*160)"></div>
+          <span style="left:calc(var(--u)*335);top:calc(var(--u)*112);font-size:calc(var(--u)*12);font-weight:700;color:#183e3d;letter-spacing:.08em">RECTO</span>
+          <span style="left:calc(var(--u)*335);top:calc(var(--u)*136);font-size:calc(var(--u)*15);line-height:1.4;color:#183e3d">Logo blanc<br>centré</span>
+          <div class="card" style="left:calc(var(--u)*200);top:calc(var(--u)*242);width:calc(var(--u)*244);height:calc(var(--u)*157.9);background:#f8f7f0;color:#183e3d">
+            <img src="assets/logo-couleur.svg" alt="Verso : logo couleur" style="position:absolute;width:calc(var(--u)*115);left:calc(var(--u)*18.5);top:calc(var(--u)*22.2)">
+            <i style="position:absolute;left:calc(var(--u)*19);top:calc(var(--u)*62);width:calc(var(--u)*206);height:1px;background:#c9dbd1"></i>
+            <b style="position:absolute;left:calc(var(--u)*19);top:calc(var(--u)*78);font-size:calc(var(--u)*16)">Camille Laurent</b>
+            <span style="position:absolute;left:calc(var(--u)*19);top:calc(var(--u)*101);font-family:Montserrat;font-size:calc(var(--u)*10.5)">Accueil &amp; réservations</span>
+            <span style="position:absolute;left:calc(var(--u)*19);top:calc(var(--u)*126);font-family:Montserrat;font-size:calc(var(--u)*10);color:#006878">bonjour@ondea.example</span>
+          </div>
+          <span style="left:calc(var(--u)*24);top:calc(var(--u)*277);font-size:calc(var(--u)*12);font-weight:700;color:#183e3d;letter-spacing:.08em">VERSO</span>
+          <span style="left:calc(var(--u)*24);top:calc(var(--u)*302);font-size:calc(var(--u)*15);line-height:1.4;color:#183e3d">Logo couleur<br>en haut à gauche</span>
+        </div>
+        <h3>Carte de visite · 85 × 55 mm</h3><p>Recto centré sur fond sombre ; verso avec logo couleur et coordonnées fictives.</p>
+      </div>
+      <div class="panel letter"><div class="stage" style="aspect-ratio:372/445;--u:calc(100cqw / 372)">
+          <span class="lbl" style="left:calc(var(--u)*18);top:calc(var(--u)*18);font-size:calc(var(--u)*11)">02  /  PAPIER À EN-TÊTE</span>
+          <div class="sheet" style="left:calc(var(--u)*62);top:calc(var(--u)*52);width:calc(var(--u)*248);height:calc(var(--u)*350.7);background:#fbfaf3;color:#183e3d">
+            <img src="assets/logo-couleur.svg" alt="Signature en haut à gauche" style="position:absolute;width:calc(var(--u)*105);left:calc(var(--u)*16.5);top:calc(var(--u)*19.4)">
+            <i style="position:absolute;left:calc(var(--u)*17);top:calc(var(--u)*58);width:calc(var(--u)*214);height:1px;background:#c9dbd1"></i>
+            <span style="position:absolute;left:calc(var(--u)*17);top:calc(var(--u)*78);font-size:calc(var(--u)*8.5);font-weight:600;letter-spacing:.1em;color:#006878">LETTRE D’ACCUEIL</span>
+            <b style="position:absolute;left:calc(var(--u)*17);top:calc(var(--u)*106);font-size:calc(var(--u)*17)">Votre séance ONDÉA</b>
+            <p style="position:absolute;left:calc(var(--u)*17);top:calc(var(--u)*142);width:calc(var(--u)*213);font-family:Montserrat;font-size:calc(var(--u)*10);line-height:1.2;color:#183e3d;margin:0">Bonjour,<br><br>Nous vous accueillons pour un moment de détente par l’Aqua Massage. Notre équipe est disponible pour vous présenter le déroulement de votre séance.</p>
+            <b style="position:absolute;left:calc(var(--u)*17);top:calc(var(--u)*250);font-size:calc(var(--u)*10);font-weight:600">L’équipe ONDÉA</b>
+            <i style="position:absolute;left:calc(var(--u)*17);top:calc(var(--u)*308);width:calc(var(--u)*214);height:1px;background:#c9dbd1"></i>
+            <span style="position:absolute;left:calc(var(--u)*17);top:calc(var(--u)*321);font-family:Montserrat;font-size:calc(var(--u)*7.5)">AQUA MASSAGE  /  bonjour@ondea.example</span>
+          </div>
+        </div>
+        <h3>Papier à en-tête · A4</h3><p>Signature en haut à gauche, à distance du texte.</p>
+      </div>
+    </div>
+    <div class="folio"><span>ONDÉA  /  IDENTITÉ VISUELLE</span><span>10B  /  PAPETERIE</span></div>
+  </section>
+
+  <!-- 11A -->
+  <section class="plate" id="digital" data-nav="digital">
+    <div class="intro"><h2>Mockups</h2><p>Du site web aux objets du quotidien : la signature à la bonne échelle.</p></div>
+    <div class="mock site"><div class="img"><img src="assets/img/mockup-site-web.jpg" alt="Page d’accueil du site ONDÉA : « Le calme prend forme. »" loading="lazy"></div><h3>Site web · page d’accueil</h3></div>
+    <div class="grid4">
+      <div class="mock"><div class="img"><img src="assets/img/mockup-tshirt.jpg" alt="T-shirt avec la signature ONDÉA" loading="lazy"></div><h3>T-shirt</h3><p>Signature sur la poitrine.</p></div>
+      <div class="mock"><div class="img"><img src="assets/img/mockup-casquette.jpg" alt="Casquette brodée ONDÉA" loading="lazy"></div><h3>Casquette</h3><p>Signature brodée à l’avant.</p></div>
+      <div class="mock"><div class="img"><img src="assets/img/mockup-sac.jpg" alt="Sac shopping en toile ONDÉA" loading="lazy"></div><h3>Sac shopping</h3><p>Logo centré sur la toile.</p></div>
+      <div class="mock"><div class="img"><img src="assets/img/mockup-tasse.jpg" alt="Tasse à café ONDÉA" loading="lazy"></div><h3>Tasse à café</h3><p>Signature en face avant.</p></div>
+    </div>
+    <div class="folio"><span>ONDÉA  /  IDENTITÉ VISUELLE</span><span>11A  /  DIGITAL &amp; OBJETS</span></div>
+  </section>
+
+  <!-- 11B -->
+  <section class="plate" id="espace" data-nav="espace">
+    <div class="intro"><h2>Mockups</h2><p>Installer les repères ONDÉA dans le parcours de soin.</p></div>
+    <div class="g2b">
+      <div class="mock"><div class="img"><img src="assets/img/mockup-salle.jpg" alt="Salle de massage avec signature murale blanche" loading="lazy"></div><h3>Salle de massage</h3><p>Signature murale blanche.</p></div>
+      <div class="mock"><div class="img"><img src="assets/img/mockup-plaque.jpg" alt="Plaque extérieure bleu pétrole avec logo blanc" loading="lazy"></div><h3>Plaque extérieure</h3><p>Logo blanc centré sur fond bleu pétrole.</p></div>
+      <div class="mock"><div class="img"><img src="assets/img/mockup-machine.jpg" alt="Machine d’Aqua Massage avec signature couleur" loading="lazy"></div><h3>Machine d’Aqua Massage</h3><p>Signature couleur sur le panneau latéral.</p></div>
+      <div class="mock"><div class="img"><img src="assets/img/mockup-pendule.jpg" alt="Pendule murale avec icône ONDÉA sur le cadran" loading="lazy"></div><h3>Pendule murale</h3><p>Icône discrète sur le cadran.</p></div>
+    </div>
+    <div class="folio"><span>ONDÉA  /  IDENTITÉ VISUELLE</span><span>11B  /  ESPACE &amp; SOIN</span></div>
+  </section>
+
+  <!-- 11C -->
+  <section class="plate" id="matiere" data-nav="matiere">
+    <div class="intro"><h2>Mockups</h2><p>La pierre et l’eau, deux matières qui racontent l’univers ONDÉA.</p></div>
+    <div class="matiere">
+      <div class="mock"><div class="img"><img src="assets/img/mockup-pierre.jpg" alt="Galet sombre avec signature claire gravée" loading="lazy"></div><h3>Pierre de massage</h3><p>Signature claire sur galet sombre : une simulation de gravure, sans ajouter de contour au logo.</p></div>
+      <div class="mock"><div class="img"><img src="assets/img/mockup-fleuve.jpg" alt="Fleuve entre forêt et montagnes avec signature blanche en surimpression" loading="lazy"></div><h3>Fleuve, forêt et montagnes</h3><p>Signature en surimpression sur le visuel de campagne, sans marquage physique du paysage.</p></div>
+    </div>
+    <p class="reminder"><b>MISES EN SITUATION CONCEPTUELLES</b>  /  Valider le contraste et le procédé de marquage sur le support final.</p>
+    <div class="folio"><span>ONDÉA  /  IDENTITÉ VISUELLE</span><span>11C  /  MATIÈRE &amp; PAYSAGE</span></div>
+  </section>
+
+  </main>
+</div>
+
+<script>
+// Sommaire : met en évidence le chapitre visible
+(() => {
+  const links = new Map([...document.querySelectorAll('.toc a')].map(a => [a.getAttribute('href').slice(1), a]));
+  const setActive = key => links.forEach((a, k) => a.classList.toggle('active', k === key));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) setActive(e.target.dataset.nav); });
+  }, { rootMargin: '-30% 0px -65% 0px' });
+  document.querySelectorAll('.plate[data-nav]').forEach(s => io.observe(s));
+})();
+</script>
+</body>
+</html>
